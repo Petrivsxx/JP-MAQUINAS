@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Dominant neutral dark canvas (<5% cool saturation) */
+    --background: 213 39% 4.5%;        /* #070B10 */
+    --surface: 213 31% 8.5%;           /* #0F161F */
+    --surface-elevated: 212 28% 12%;   /* #161F2A */
+    --surface-glass: 213 31% 9%;
+
+    /* Crisp light foregrounds with dark-mode optical clarity */
+    --foreground: 210 25% 96%;         /* #F2F5F8 */
+    --foreground-muted: 213 15% 68%;   /* #A1AEC0 */
+    --foreground-subtle: 213 13% 52%;  /* #748397 */
+
+    /* Hairline structural borders */
+    --border: 213 22% 18%;
+    --border-strong: 213 22% 26%;
+
+    /* Mandatory user identity colors */
+    --primary: 199 89% 48%;            /* Azul Oceano #0EA5E9 */
+    --primary-hover: 199 91% 56%;      /* #2BB4F3 */
+    --primary-foreground: 213 45% 6%;  /* #080E16 (high contrast >= 7:1 on #0EA5E9) */
+
+    --secondary: 160 84% 39%;          /* Verde Esmeralda #10B981 */
+    --secondary-hover: 160 80% 45%;
+    --secondary-foreground: 213 45% 6%;
+
+    --danger: 0 78% 66%;
+    --ring: 199 89% 48%;
+
+    /* Font stacks */
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Consistent architectural radius system (avoiding Tailwind --radius-* collision) */
+    --surface-radius-lg: 1.125rem;
+    --surface-radius-xl: 1.5rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .glass-panel {
+    background-color: hsl(var(--surface-glass) / 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.85);
+  }
+  .bg-ocean-glow {
+    background-image:
+      radial-gradient(ellipse 60% 45% at 78% 18%, hsl(var(--primary) / 0.14), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 15% 75%, hsl(var(--secondary) / 0.08), transparent 70%);
+  }
+}

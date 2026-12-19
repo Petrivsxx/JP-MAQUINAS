@@ -1,0 +1,6 @@
+{
+  "name": "JP Máquinas de Lavar e Lava e Seca",
+  "description": "Assistência técnica especializada em máquinas de lavar e lava e seca em Londrina - PR, com diagnóstico preciso e atendimento direto no WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
